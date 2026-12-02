@@ -1,0 +1,11 @@
+{
+  "dealer_name": "Example Dealer",
+  "timezone": "America/Chicago",
+  "listing_hosts": ["example.invalid"],
+  "intake_queue": "DEMO-IN",
+  "stores": {"41": "North", "42": "South"},
+  "printers": {
+    "41": {"parts": "NORTH-COUNTER", "equipment": "NORTH-COUNTER"},
+    "42": {"parts": "SOUTH-PARTS", "equipment": "SOUTH-SALES"}
+  }
+}

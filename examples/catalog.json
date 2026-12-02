@@ -1,0 +1,18 @@
+{
+  "shelves_current": true,
+  "prices_current": true,
+  "machines": {
+    "000DEMO": [{"branch": "42", "serial": "DEMO-SN", "listing_verified": true,
+      "label": {"make": "Example", "model": "Demo tractor", "stock": "000DEMO", "serial": "DEMO-SN",
+        "url": "https://example.invalid/u/000DEMO", "amount": "12000.00",
+        "attachments": [{"stock": "ATT-DEMO", "amount": "1250.00"}]}}]
+  },
+  "shelves": {
+    "DEMO-1": [
+      {"branch": "41", "bin": "DEMO-A", "label": {"part": "DEMO-1", "make": "Example", "price": "22.50",
+        "detail": "xref", "xref": "ALT-DEMO", "xrefPrice": "30.00"}},
+      {"branch": "42", "bin": "DEMO-B", "label": {"part": "DEMO-1", "make": "Example", "price": "24.50",
+        "detail": "fitment", "fitment": "Demo tractor"}}
+    ]
+  }
+}

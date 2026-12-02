@@ -1,0 +1,14 @@
+__pycache__/
+.venv/
+.DS_Store
+private/
+proofs/
+*.prn
+*.zpl
+*.sqlite*
+*.env
+.env*
+*.pem
+*.key
+known_hosts*
+authorized_keys*

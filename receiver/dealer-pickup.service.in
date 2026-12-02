@@ -1,0 +1,14 @@
+[Unit]
+Description=Key-only file exchange with the central label worker
+After=network-online.target
+Wants=network-online.target
+RequiresMountsFor=/srv/dealer-pickup/FromCDK
+
+[Service]
+ExecStartPre=/usr/bin/mountpoint -q /srv/dealer-pickup/FromCDK
+ExecStart=/usr/sbin/sshd -D -e -f /etc/dealer-pickup/sshd_config
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target

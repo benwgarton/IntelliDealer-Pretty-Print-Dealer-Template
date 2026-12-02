@@ -1,0 +1,10 @@
+[Unit]
+Description=Dealer CDK label socket
+
+[Socket]
+ListenStream=@RECEIVER_IPV4@:9100
+FreeBind=yes
+Backlog=16
+
+[Install]
+WantedBy=sockets.target

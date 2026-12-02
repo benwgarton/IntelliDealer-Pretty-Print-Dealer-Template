@@ -1,0 +1,13 @@
+Host dealer-receiver
+    HostName @PRIVATE_TRANSFER_HOST@
+    Port @TRANSFER_PORT@
+    User dealer-pickup
+    IdentityFile @ABSOLUTE_PRIVATE_KEY_PATH@
+    IdentitiesOnly yes
+    HostKeyAlias dealer-receiver
+    UserKnownHostsFile @ABSOLUTE_PINNED_HOSTS_PATH@
+    GlobalKnownHostsFile /dev/null
+    StrictHostKeyChecking yes
+    ForwardAgent no
+    ClearAllForwardings yes
+    BatchMode yes

@@ -1,0 +1,24 @@
+[Unit]
+Description=Dealer CDK label capture
+Requires=dealer-print.socket
+After=dealer-print.socket
+
+[Service]
+Environment=INTAKE_IP=@RECEIVER_IPV4@ WRITER_IP=@RAW_SOURCE_IPV4@
+ExecStart=/usr/bin/python3 -I /usr/local/lib/dealer-print/capture.py --sender ${INTAKE_IP} --sender ${WRITER_IP} --folder /var/lib/dealer-print
+User=dealer-print
+Group=dealer-input
+StateDirectory=dealer-print
+StateDirectoryMode=0750
+UMask=0027
+NoNewPrivileges=yes
+PrivateNetwork=yes
+RestrictAddressFamilies=AF_UNIX
+SystemCallFilter=~connect
+SystemCallErrorNumber=EPERM
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+CapabilityBoundingSet=
+Restart=on-failure
+RestartSec=3s

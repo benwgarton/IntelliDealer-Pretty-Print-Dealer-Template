@@ -1,0 +1,20 @@
+AddressFamily inet
+ListenAddress @RECEIVER_IPV4@:2222
+HostKey /etc/dealer-pickup/host_key
+PidFile /run/dealer-pickup.pid
+AllowUsers dealer-pickup@@COLLECTOR_SOURCE_IPV4@
+AuthenticationMethods publickey
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+UsePAM yes
+PermitRootLogin no
+DisableForwarding yes
+PermitTunnel no
+PermitTTY no
+PermitUserRC no
+AuthorizedKeysFile /etc/dealer-pickup-public/authorized_keys
+LoginGraceTime 20
+MaxSessions 2
+ChrootDirectory /srv/dealer-pickup
+Subsystem sftp internal-sftp
+ForceCommand internal-sftp -d / -u 0077 -P symlink,hardlink
