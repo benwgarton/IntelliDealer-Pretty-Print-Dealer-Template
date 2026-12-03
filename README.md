@@ -60,3 +60,25 @@ Page 1 resolves to the North counter using part and bin and asks for two copies.
 The repository includes the Linux receiver, read-only printer status, SFTP configuration, pickup script, routing engine, neutral label artwork, proof renderer and a one-page delivery command with a durable duplicate-send guard. Each dealer supplies its CDK access, network assignments, private data adapter, physical printer addresses, and artwork. Continuous pickup only imports files. Physical delivery is an explicit, separate operation.
 
 Use **Use this template** to create your own private repository. Keep live configuration, keys, catalog exports, spool files and delivery receipts in private runtime storage outside source control. The examples have no printer endpoints. Third-party font and barcode notices are in `assets/`.
+
+## Build your label data from Data Miner files
+
+The worker never asks CDK about an item while a label is waiting. It reads a private catalog snapshot that your dealership builds ahead of time. The recommended source is IntelliDealer's Data Miner: schedule the exports your dealership already has, load them into a database you own, and have your adapter write the snapshot from there. A slow or signed-out CDK session then cannot stop a printer.
+
+[Build the snapshot from Data Miner files](docs/central.md#build-the-snapshot-from-data-miner-files) lists which file feeds which label field and what the reference dealership learned doing it.
+
+## Running it every day takes an AI agent
+
+This repository stops at a supervised send of one page, on purpose. Nothing in it decides by itself to put paper through a printer. Printing all day without an operator still needs someone to release each page that qualifies, tell a person when a page is held and why, clear the receiver before it fills, keep the data fresh and notice a label that is stuck.
+
+That is the work of an AI agent, and at the reference dealership it is done by Dolly. A dealership adopting this should plan for an AI agent of its own, or ask Ben Garton about Dolly. [Unattended running takes an AI agent](docs/central.md#unattended-running-takes-an-ai-agent) lists the duties.
+
+## About Dolly
+
+Dolly (Dealership Optimization Layer) is an AI agent developed by Ben Garton. This label system is one of the jobs Dolly runs, which is why the receiver's printer status identifies itself as Dolly Print. Contact Ben Garton for details or inquiries.
+
+## Why this is shared
+
+This is free. One dealership built it for its own parts counters and sales lots, and it is shared so that other dealers do not have to pay for it or start from nothing.
+
+It is also an example of a larger point. Once a dealership holds its own copy of its data, a problem like this one stops needing a vendor. That is the idea behind the Off-Highway Data Alliance (OHDA), a dealer-governed effort to set open standards for the off-highway equipment industry. If this repository saves your counter time, that is the case for contributing to OHDA: bring back what you learn here, such as a parser profile for your label forms, a data adapter or a fix, and help set the standards the next shared tool is built on. Contact Ben Garton to take part.

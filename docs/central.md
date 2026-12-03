@@ -49,6 +49,29 @@ Use the two example JSON files as the adapter contract. A receiving dealership�
 
 For equipment, the reference website’s normal selling basis for a new unit is CDK **MSRP with Options**. Use that value once for the machine and once per separately stocked included attachment. A base Price plus the same unit’s MSRP with Options would count the machine twice. If your website has a used-unit price basis or a base-price fallback, encode and verify that policy in your adapter and adapt the price caption for selling prices before commissioning used items. Supply decimal amounts as strings. Duplicate attachment stocks and unrenderable stock lists are rejected.
 
+### Build the snapshot from Data Miner files
+
+Recommended: build the snapshot from scheduled Data Miner exports, and never from live CDK screens. Data Miner is the export tool an IntelliDealer dealership already has. Schedule the files below, load each delivery into a database you own, and have your adapter publish the snapshot from that database. The worker then answers every label from your own copy.
+
+File and field names depend on how your dealership's Data Miner queries are set up. Map your own.
+
+| Snapshot field | Data Miner source | What to watch |
+|---|---|---|
+| `shelves`: part, branch, bin | Parts master (PARTMAST), one row per part per branch | Keep leading zeros in part numbers and branch codes. The description there holds 15 characters. A manufacturer's price file gives a longer one. |
+| `shelves`: `price` | Parts master: list price, pricing indicator (PMPIC) and percent (PMPIP) | The counter's price is not always the list price. Indicator L adds the percent to the list price and N adds it to the dealer's net. Work the price out inside your database and publish only the result. When the rule gives no price, print the label without one. Check the rule against a month of your own counter invoices before you print prices. |
+| `shelves`: `make` | Parts vendor list | A part's manufacturer is its vendor code. That is a different key from the make code on whole goods, so load both. |
+| `shelves`: `xref`, `xrefPrice` | Parts cross-references | Use active rows in both directions and price the alternate at the same branch. |
+| `machines`: stock, serial, make, model, branch | Whole goods inventory | The parent stock number links an attachment to its machine. A unit still on order can carry an order placeholder in place of its serial until it is received. Hold those labels. |
+| `machines`: `amount`, `attachments` | Whole goods inventory: MSRP with Options | See the price basis paragraph above. |
+| `source_unix` | The time the export finished | A nightly file is up to a day old. Set `max_source_age_seconds` to match your schedule, and refresh before the counter opens. |
+
+What the reference dealership learned:
+
+- Bins and prices change slowly. A parts master refreshed on weekday mornings before the counter opens has been enough.
+- One Data Miner sign-in runs one export at a time. Give each export its own slot so two never overlap.
+- Most held parts labels are parts printed without a bin. Train staff to select **Bin** before blaming the data.
+- Cost and dealer net never belong in the snapshot or on a label.
+
 ## Route per page
 
 One connection can contain multiple employees’ jobs, different branches, different label types and different copy quantities. The parser splits on form feeds, checks that the printed item agrees with its barcode, validates the CDK page layout and reads its quantity. The SHA-256 page fingerprint uses normalized ZPL. Delivery identity uses the receiver ID and page number so two intentional identical labels remain separate.
@@ -71,4 +94,17 @@ python -m central.send "$CAPTURE_PATH" --page "$PAGE" --site "$SITE_CONFIG" \
 
 Use a single persistent ledger on a local filesystem for all deliveries from this receiver. A connect failure before the intent is recorded can be retried. Once bytes may have reached the printer, an interruption remains **uncertain**. The same capture/page cannot be sent again through the ledger. Reconcile the physical output before any intentional new print request. A successful socket write is **sent**. An operator’s paper check supplies physical confirmation.
 
-If you later automate release, have the dealer’s scheduler call the same qualification and guarded delivery path with current data and an explicit list of commissioned printers. Held or uncertain pages go to an operator. Start with one branch and compare actual results to the evidence before expanding. Raw input and uploaded return files are never executed or forwarded verbatim by these commands.
+## Unattended running takes an AI agent
+
+The commands above stop at a supervised send of one page. That is deliberate: nothing in this repository decides by itself to put paper through a printer. A dealership that wants labels to come out all day without an operator needs an AI agent that owns these duties every business day:
+
+- Release each page that qualifies through the same guarded `central.send` path, with current data and an explicit list of commissioned printers.
+- Tell the right person when a page is held and why. Print a held page again only on a person's word.
+- Treat an uncertain send as final until someone has looked at the printer.
+- Archive verified originals out of the receiver's `Ready` folder. Intake stops at 1,024 files, 128 MB or low disk space.
+- Refresh the catalog snapshot on schedule and refuse to send from stale data.
+- Answer "are any labels stuck?" from the receipts and the delivery ledger.
+
+A scheduler line alone does not cover this. Most of the work is judgment about held pages and telling people what happened. At the reference dealership the agent is Dolly (Dealership Optimization Layer), an AI agent developed by Ben Garton. Build an AI agent of your own for these duties, or contact Ben Garton about Dolly.
+
+Start with one branch and compare actual results to the evidence before expanding. Raw input and uploaded return files are never executed or forwarded verbatim by these commands.
