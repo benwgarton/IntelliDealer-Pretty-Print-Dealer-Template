@@ -14,6 +14,24 @@ flowchart LR
   B -->|no| H["Hold page with reason"]
 ```
 
+[How a label flows](docs/flow.md) draws the same job for a dealership with one store and for one with several, and shows how each page finds its printer.
+
+## What changes on the label
+
+<table>
+<tr><th></th><th>CDK's own label</th><th>The label the worker draws</th></tr>
+<tr><th>Parts</th>
+<td><img src="docs/images/before-parts.png" width="360" alt="CDK parts label: barcode, part number DEMO-1, a short description, bin DEMO-A and the price $22.50"></td>
+<td><img src="docs/images/after-parts.png" width="360" alt="New parts label: maker, large part number DEMO-1, store North and bin DEMO-A, cross-reference ALT-DEMO at $30.00, dealer name, price $22.50 with its month, and a full-width barcode"></td></tr>
+<tr><th>Wholegoods</th>
+<td><img src="docs/images/before-wholegoods.png" width="360" alt="CDK wholegoods label: stock number 000DEMO with its barcode, model, serial number and a one-line description"></td>
+<td><img src="docs/images/after-wholegoods.png" width="360" alt="New wholegoods label: make and model, package MSRP $13,250, machine stock 000DEMO, serial, attachment stock numbers, dealer name and a QR code to the unit's web page"></td></tr>
+</table>
+
+The employee prints the same way as before. The parts label gains the manufacturer, the store and bin, a cross-reference with its own price or the machine the part fits, and the month beside the price. The wholegoods label gains the package price with its listed attachments and a QR code to that unit's page on the dealer's website. Both carry the dealer's name or logo.
+
+All four pictures use the fictional example data. The two on the right are the proofs the quick start below produces. The two on the left are redrawn from the print data CDK sends for its standard parts and wholegoods label forms, so their type is close to the printer's built-in font and not identical.
+
 ## Try a mixed job locally
 
 Requires Python 3.10 or newer. These examples use fictional inputs and produce two single-copy ZPL proofs. You can run routing tests without installing the browser.
