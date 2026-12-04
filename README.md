@@ -82,3 +82,11 @@ Dolly (Dealership Optimization Layer) is an AI agent developed by Ben Garton. Th
 This is free. One dealership built it for its own parts counters and sales lots, and it is shared so that other dealers do not have to pay for it or start from nothing.
 
 It is also an example of a larger point. Once a dealership holds its own copy of its data, a problem like this one stops needing a vendor. That is the idea behind the Off-Highway Data Alliance (OHDA), a dealer-governed effort to set open standards for the off-highway equipment industry. If this repository saves your counter time, that is the case for contributing to OHDA: bring back what you learn here, such as a parser profile for your label forms, a data adapter or a fix, and help set the standards the next shared tool is built on. Contact Ben Garton to take part.
+
+## License
+
+Copyright 2026 Ben Garton. Free to use, change and share under the [Apache License 2.0](LICENSE). It is provided as is, with no warranty, and its contributors are not liable for how it is used. Anything you contribute back comes under the same license. Test every label against your own data before it reaches a shelf or a customer.
+
+This project is independent. It is not affiliated with, endorsed by or supported by CDK Global, VitalEdge Technologies or Zebra Technologies. IntelliDealer, CDK, VitalEdge and Zebra are trademarks of their respective owners.
+
+The font and the barcode code in `assets/` keep their own licenses, listed in [NOTICE](NOTICE).

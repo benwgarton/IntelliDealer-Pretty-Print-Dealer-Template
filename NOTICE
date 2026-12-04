@@ -1,0 +1,15 @@
+IntelliDealer Pretty Print dealer template
+Copyright 2026 Ben Garton
+
+Licensed under the Apache License, Version 2.0. See the LICENSE file.
+
+This project is independent. It is not affiliated with, endorsed by or
+supported by CDK Global, VitalEdge Technologies or Zebra Technologies.
+IntelliDealer, CDK, VitalEdge and Zebra are trademarks of their respective
+owners and are named here only to say what this software works with.
+
+Third-party files in assets/ keep their own licenses:
+
+  assets/Roboto.ttf   SIL Open Font License 1.1   assets/Roboto-OFL.txt
+  assets/code39.js    MIT License                 assets/code39-license.txt
+  assets/qr.js        MIT License                 assets/qr-license.txt
