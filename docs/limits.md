@@ -20,16 +20,16 @@ That hold lands on exactly the labels people are standing at the printer waiting
 
 The lag can be longer than it looks. When the export runs in the morning and the database loads it in the evening, the data behind a label is already a day old when the counter opens.
 
-Wholegoods have the same lag in a smaller way. A unit received today can still show its order placeholder as its serial in the morning's file, while the label CDK sends carries the real serial.
+Wholegoods have the same lag in a smaller way. A unit received today can still show its order placeholder as its serial in the morning's file, while the label CDK sends carries the real serial. A serial corrected in CDK today is in the same position.
 
 ## What the reference dealership does
 
 None of this needed a new Data Miner query.
 
 1. **Read the newest export where it lies.** Once the morning's parts file is on disk, the review reads the bins of the parts on a label straight from that file and does not wait for the evening load. This covers a bin given the day before.
-2. **Use the kind of bin.** Each store names its bins in its own way. When the printed bin is not the part's bin anywhere, but bins of that kind exist at exactly one store and the part is on file there, the page goes to that store. Anything else stays held. Check this against your own bin names before you rely on it.
+2. **Use the kind of bin.** Each store names its bins in its own way. When the printed bin is not the part's bin anywhere, but only one store has bins that begin the way it does, and the part is on file at that store, the page goes there. Anything else stays held. The shortcut "one store has a bin by that exact name" was measured first and dropped. On 53 days of parts files, about one in eleven of the labels it placed went to the wrong store, because stores share naming schemes. The rule on the kind of bin placed about one in five of the newly binned parts and none at the wrong store. Measure both against your own bin names before you rely on either.
 3. **Pull the parts master again in business hours, and only when a label is waiting.** Proposed: built and tested, not yet in daily use. At set times through the day, if one of today's labels is held for its bin, the same saved export runs again. When the newer file has the bin, the page is released and prints, and the person who was told it was held is told it was placed. With no label waiting, nothing signs in to CDK.
-4. **For a unit on order, go by the stock number.** When the inventory file still marks a unit as on order, its serial there is a placeholder. The label is placed by its stock number at the unit's inventory store and keeps the serial CDK printed. The routing in this repository holds any serial that differs. Relax that only for units your own file marks as on order.
+4. **Place a unit by its stock number alone.** The serial in the morning's file can be an order placeholder, or one that has been corrected in CDK since. A serial that differs from the file no longer holds the label: the stock number names the unit, the routing record keeps both serials, and the new label prints the serial from CDK's own label. The routing in this repository still holds a serial that differs, which is the safer default. Change it only after checking how your own receiving works.
 
 What item 3 costs. The whole parts master is several hundred thousand rows. It takes about ten minutes from sign-in to a finished file when it runs early in the morning, and its midday timing has not been measured yet. A held label waits for the next pull, which can be two hours away. One Data Miner sign-in runs one export at a time, so the pull waits its turn behind other exports and holds up a person using Data Miner on the same sign-in. A label printed after the day's last pull stays held until an operator releases it.
 
