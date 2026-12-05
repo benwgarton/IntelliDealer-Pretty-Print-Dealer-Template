@@ -67,6 +67,10 @@ The worker never asks CDK about an item while a label is waiting. It reads a pri
 
 [Build the snapshot from Data Miner files](docs/central.md#build-the-snapshot-from-data-miner-files) lists which file feeds which label field and what the reference dealership learned doing it.
 
+## Known limits, and questions for other dealers
+
+A shared queue does not tell the worker who printed a label or at which store, so a parts label is placed by the bin printed on it. A bin given the same day is not in the morning's data yet, and that label is held. [Known limits and open questions](docs/limits.md) says what the reference dealership does about it and lists what would fix it at the source. If your dealership or CDK has an answer, please send it.
+
 ## Running it every day takes an AI agent
 
 This repository stops at a supervised send of one page, on purpose. Nothing in it decides by itself to put paper through a printer. Printing all day without an operator still needs someone to release each page that qualifies, tell a person when a page is held and why, clear the receiver before it fills, keep the data fresh and notice a label that is stuck.
