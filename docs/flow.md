@@ -1,6 +1,6 @@
 # How a label flows
 
-Four pictures: what CDK does by itself, the same job at a dealership with one store, the same job across several stores, and how a single page finds its printer. The parts are the same in every picture. Growing from one store to several adds stores to the map and evidence to the routing. Nothing is replaced.
+Five pictures: what CDK does by itself, the same job at a dealership with one store, the same job across several stores, how a single page finds its printer, and one label from the employee to paper. The parts are the same in every picture. Growing from one store to several adds stores to the map and evidence to the routing. Nothing is replaced.
 
 ## Before: CDK prints its own label
 
@@ -138,8 +138,9 @@ sequenceDiagram
   W->>W: Route each page, or hold it with the reason
   W->>W: Draw a one-copy proof of the new label
   Note over W: An operator confirms the routed printer
+  W->>W: Ledger records the send as uncertain
   W->>Z: Send once with the page's copy count, TCP 9100
-  W->>W: Ledger records uncertain, then sent
+  W->>W: Ledger records it as sent
   Note over Z: A person confirms paper at the counter
 ```
 

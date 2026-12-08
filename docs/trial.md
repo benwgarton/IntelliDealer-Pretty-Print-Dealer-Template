@@ -26,7 +26,7 @@ For a framed alignment test the following one-copy ZPL example is for the refere
 | CDK shows Message Waiting, no packets at receiver | Verify the queue’s assigned NAT address, translated LAN target, branch/VLAN, route and whether the writer is retrying. Coordinate one retry of an existing job. |
 | Status traffic arrives, zero original files | Verify source-restricted SNMP view/community, model/idle responses, RAW source and listener, spool capacity and any pending forms message. Inspect metadata on the specific interface and ports. |
 | Ready contains an original, central host has none | Check schedule/timezone, VPN reachability from the central host, transfer key and pinned host key, chroot permissions and collector exit status. |
-| Central original exists, no routed page | Open the qualification report. Check parser profile, inventory freshness, exact stock/serial, part and bin, optional spool match and branch map. |
+| Central original exists, no routed page | Open the routing report. Check the label layout in `central/pages.py`, inventory freshness, exact stock/serial, part and bin, optional spool match and branch map. |
 | Page is routed, no paper | Confirm delivery was explicitly enabled for this page, check the central ledger, the assigned output device, and branch paper/ribbon status. A captured or rendered job has not yet been sent. |
 | Wrong site or poor physical output | Suspend delivery to that destination. Confirm the physical address and local branch evidence; verify stock size, DPI and offsets with a single framed proof. |
 

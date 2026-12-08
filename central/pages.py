@@ -16,7 +16,7 @@ _SERIAL = re.compile(rb"\^FT39,148\^A0N,20,19\^FH\\\^FD([^\^\r\n]*)\^FS")
 _BIN = re.compile(rb"\^FT32,192\^A0N,25,24\^FH\\\^FD([^\^\r\n]*)\^FS")
 _DESCRIPTION = re.compile(rb"\^FT32,156\^A0N,25,24\^FH\\\^FD([^\^\r\n]*)\^FS")
 _TRAILER = re.compile(rb"(?:(?:\x1bE)|[\r\n\t ])*")
-# The identifiers the label worker accepts (queue_store.validate_label).
+# What a part number and a stock number may look like.
 _ITEM = {"parts": re.compile(r"[0-9A-Z. $/+%\-]{1,80}"),
          "equipment": re.compile(r"[A-Za-z0-9][A-Za-z0-9_\-]{0,63}")}
 _HEX = re.compile(r"\\([0-9A-Fa-f]{2})")
@@ -32,7 +32,7 @@ class Label:
     item: str               # part number or stock number, as barcoded
     copies: int
     serial: str             # equipment: the machine serial printed, '' when none
-    digest: str             # SHA-256 of the normalized ZPL (route_capture's digest)
+    digest: str             # SHA-256 of the normalized ZPL
     bin: str = ""           # parts: the bin printed, '' when the label carries none
     description: str = ""
 

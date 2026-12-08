@@ -2,6 +2,8 @@
 
 One shared IntelliDealer printer can serve several branches. A small wired Linux receiver accepts CDK’s original label. A central worker reads the item from each page, looks it up in the dealer’s inventory, renders a new label, and sends it to the physical Zebra assigned to that branch and label type.
 
+This comes from one multi-store dealership's working system, called the reference dealership in these pages. The pages say CDK for the IntelliDealer system and its hosted services, as dealers do. What is in this repository sends one page at a time on an operator's command. Printing all day with nobody at the keyboard is the work of an agent, [described below](#running-it-every-day-takes-an-ai-agent).
+
 ```mermaid
 flowchart LR
   CDK["Employee selects shared CDK queue"] --> NAT["CDK-assigned NAT address"]
@@ -50,6 +52,8 @@ python -m central.proof private/demo.prn --site examples/site.json --catalog exa
 python -m central.proof private/demo.prn --site examples/site.json --catalog examples/catalog.json --page 4 --out private/attached.zpl
 ```
 
+On a Linux server with no desktop, install the browser with `python -m playwright install --with-deps chromium`.
+
 Page 1 resolves to the North counter using part and bin and asks for two copies. Page 2 resolves to South Sales using the machine’s inventory branch. Its package MSRP is $13,250 including the listed attachment. Page 3 stays held because it has neither a bin nor matching requester evidence. Page 4 is that machine's attachment, printed by its own stock number. It goes to South Sales with its machine, names the machine it is attached to and carries no price. A proof always contains one copy. Supervised delivery applies the original page quantity once. Proof output paths must be new.
 
 ## Commission a dealership
@@ -57,6 +61,8 @@ Page 1 resolves to the North counter using part and bin and asks for two copies.
 1. Get the support-assigned NAT destination, its translated receiver address, source addresses and writer protocol. Install the receiver on that wired subnet. [Receiver and CDK instructions](docs/receiver.md)
 2. Establish key-only transfer and the business-hours pickup schedule. Supply current catalog records, the store-to-printer map, and any approved spool lookup. [Central worker and data contract](docs/central.md)
 3. Verify one mixed capture locally, run the branch and barcode trials, then enable supervised delivery. [Acceptance and recovery](docs/trial.md)
+
+The parser reads the parts and wholegoods label forms the reference dealership prints, as they arrive in ZPL (`central/pages.py`). If your forms differ, every page is held as an unknown layout until you adapt the patterns in that file. Each new label is a picture 559 dots wide and 266 high, drawn for a 203 dpi Zebra.
 
 The repository includes the Linux receiver, read-only printer status, SFTP configuration, pickup script, routing engine, neutral label artwork, proof renderer and a one-page delivery command with a durable duplicate-send guard. Each dealer supplies its CDK access, network assignments, private data adapter, physical printer addresses, and artwork. Continuous pickup only imports files. Physical delivery is an explicit, separate operation.
 
@@ -70,7 +76,7 @@ The worker never asks CDK about an item while a label is waiting. It reads a pri
 
 ## Known limits, and questions for other dealers
 
-A shared queue does not tell the worker who printed a label or at which store, so a parts label is placed by the bin printed on it. A bin given the same day is not in the morning's data yet, and that label is held. [Known limits and open questions](docs/limits.md) says what the reference dealership does about it and lists what would fix it at the source. If your dealership or CDK has an answer, please send it.
+A shared queue does not tell the worker who printed a label or at which store, so a parts label is placed by the bin printed on it. A bin given the same day is not in the morning's data yet, and that label is held. [Known limits and open questions](docs/limits.md) says what the reference dealership does about it and lists what would fix it at the source. If your dealership or CDK has an answer, please open an issue.
 
 ## Running it every day takes an AI agent
 
@@ -80,13 +86,13 @@ That is the work of an AI agent, and at the reference dealership it is done by D
 
 ## About Dolly
 
-Dolly (Dealership Optimization Layer) is an AI agent developed by Ben Garton. This label system is one of the jobs Dolly runs, which is why the receiver's printer status identifies itself as Dolly Print. Contact Ben Garton for details or inquiries.
+Dolly (Dealership Optimization Layer) is an AI agent developed by Ben Garton. This label system is one of the jobs Dolly runs, which is why the receiver's printer status identifies itself as Dolly Print. Contact Ben Garton for details or inquiries by opening an issue on this repository.
 
 ## Why this is shared
 
 This is free. One dealership built it for its own parts counters and sales lots, and it is shared so that other dealers do not have to pay for it or start from nothing.
 
-It is also an example of a larger point. Once a dealership holds its own copy of its data, a problem like this one stops needing a vendor. That is the idea behind the Off-Highway Data Alliance (OHDA), a dealer-governed effort to set open standards for the off-highway equipment industry. If this repository saves your counter time, that is the case for contributing to OHDA: bring back what you learn here, such as a parser profile for your label forms, a data adapter or a fix, and help set the standards the next shared tool is built on. Contact Ben Garton to take part.
+It is also an example of a larger point. Once a dealership holds its own copy of its data, a problem like this one stops needing a vendor. That is the idea behind the Off-Highway Data Alliance (OHDA), a dealer-governed effort to set open standards for the off-highway equipment industry. If this repository saves your counter time, that is the case for contributing to OHDA: bring back what you learn here, such as a parser for your label forms, a data adapter or a fix, and help set the standards the next shared tool is built on. To send a change back, fork this repository and open a pull request. Contact Ben Garton to take part.
 
 ## License
 

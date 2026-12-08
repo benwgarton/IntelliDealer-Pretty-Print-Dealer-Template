@@ -23,7 +23,7 @@ class Held(ValueError):
 
 
 def branch_code(value: Any) -> str:
-    """'6', 6 or '06' -> '06'; '' for anything that is not a store number."""
+    """'7', 7 or '07' -> '07'; '' for anything that is not a store number."""
     text = str(value if value is not None else "").strip()
     if text.isdigit() and len(text) <= 2:
         text = text.zfill(2)
@@ -116,7 +116,7 @@ def _part_store(label: Label, rows: Sequence[Mapping[str, Any]], spool: Spool,
     if want and real_bin(want):
         if not match:
             raise Held(f"bin {want} is not this part's bin at any store in the parts file "
-                       "(the file is last night's)", stores)
+                       "(the file can be older than the bin)", stores)
         if spool.requested and spool.requested not in match:
             raise Held(f"the bin says store {', '.join(match)}; the CDK spool record says "
                        f"store {spool.requested}", sorted({*match, spool.requested}))
