@@ -11,5 +11,11 @@ owners and are named here only to say what this software works with.
 Third-party files in assets/ keep their own licenses:
 
   assets/Roboto.ttf   SIL Open Font License 1.1   assets/Roboto-OFL.txt
+                      Roboto, from the Roboto Project Authors
   assets/code39.js    MIT License                 assets/code39-license.txt
+                      JsBarcode v3.12.1, (c) Johan Lindell
   assets/qr.js        MIT License                 assets/qr-license.txt
+                      QR Code Generator for JavaScript, (c) 2009 Kazuhiko Arase
+
+Roboto is a trademark of Google. "QR Code" is a registered trademark of
+DENSO WAVE INCORPORATED.

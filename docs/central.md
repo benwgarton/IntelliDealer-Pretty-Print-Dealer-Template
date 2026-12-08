@@ -35,7 +35,7 @@ DEALER_STATE=/var/lib/dealer-worker
 
 ## Supply private data
 
-Use the two example JSON files as the adapter contract. A receiving dealership’s agent must connect its authorized CDK export, read-only warehouse, or approved API and atomically publish a consistent private snapshot. Generate snapshots from the source, including each item’s rows across all branches. Retain leading zeros. For larger catalogs, deliver a scoped snapshot per capture, still including **all** branch matches for each captured item.
+Use the two example JSON files as the adapter contract. They carry only what the quick start needs. A live site file also has `physical_ipv4` and `max_source_age_seconds`, and may have `logo`. A live snapshot also has `source_unix`, and may have `spool` and `homes`. What prints on a label, such as a part's `price`, sits under that row's `label`, as in the example. A receiving dealership’s agent must connect its authorized CDK export, read-only warehouse, or approved API and atomically publish a consistent private snapshot. Generate snapshots from the source, including each item’s rows across all branches. Retain leading zeros. For larger catalogs, deliver a scoped snapshot per capture, still including **all** branch matches for each captured item.
 
 | Field | Dealer supplies |
 |---|---|
@@ -58,11 +58,11 @@ File and field names depend on how your dealership's Data Miner queries are set 
 | Snapshot field | Data Miner source | What to watch |
 |---|---|---|
 | `shelves`: part, branch, bin | Parts master (PARTMAST), one row per part per branch | Keep leading zeros in part numbers and branch codes. The description there holds 15 characters. A manufacturer's price file gives a longer one. |
-| `shelves`: `price` | Parts master: list price, pricing indicator (PMPIC) and percent (PMPIP) | The counter's price is not always the list price. Indicator L adds the percent to the list price and N adds it to the dealer's net. Work the price out inside your database and publish only the result. When the rule gives no price, print the label without one. Check the rule against a month of your own counter invoices before you print prices. |
-| `shelves`: `make` | Parts vendor list | A part's manufacturer is its vendor code. That is a different key from the make code on whole goods, so load both. |
+| `shelves`: `price` | Parts master: list price, pricing indicator (PMPIC) and percent (PMPIP) | IntelliDealer can price a part from its list price or from dealer net: the indicator says which (L or N) and the percent is added to it. The list price alone can therefore be the wrong number to print. Work the price out inside your database and publish only the result. When the rule gives no price, print the label without one. Check the rule against a month of your own counter invoices before you print prices. |
+| `shelves`: `make` | Parts vendor list | A part's manufacturer is its vendor code. That is a different key from the make code on wholegoods, so load both. |
 | `shelves`: `xref`, `xrefPrice` | Parts cross-references | Use active rows in both directions and price the alternate at the same branch. |
-| `machines`: stock, serial, make, model, branch | Whole goods inventory | The parent stock number links an attachment to its machine. People print an attachment's label by its own stock number too, so give it a row with `attachedTo`: its label names the machine and carries no price, because the package price is on the machine's label. The page is held unless the machine lists that attachment and both are at the same store. A unit still on order can carry an order placeholder in place of its serial until it is received. Hold those labels. |
-| `machines`: `amount`, `attachments` | Whole goods inventory: MSRP with Options | See the price basis paragraph above. |
+| `machines`: stock, serial, make, model, branch | Wholegoods inventory | The parent stock number links an attachment to its machine. People print an attachment's label by its own stock number too, so give it a row with `attachedTo`: its label names the machine and carries no price, because the package price is on the machine's label. The page is held unless the machine lists that attachment and both are at the same store. A unit still on order can carry an order placeholder in place of its serial until it is received. Hold those labels. |
+| `machines`: `amount`, `attachments` | Wholegoods inventory: MSRP with Options | See the price basis paragraph above. |
 | `source_unix` | The time the export finished | A nightly file is up to a day old. Set `max_source_age_seconds` to match your schedule, and refresh before the counter opens. |
 
 What the reference dealership learned:

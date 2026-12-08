@@ -19,7 +19,7 @@ In CDK use **Configuration → Miscellaneous → Printing → Configure Printers
 
 Use a systemd Linux host with Python 3, Net-SNMP, OpenSSH server, util-linux and an active host firewall. The examples assume Debian-style paths. Update the sshd unit path if your distribution differs. Disable sleep on AC and arrange an attended cold-boot test, including unlocking an encrypted system disk. The receiver runs with the desktop logged out.
 
-Set the four variables below from your private worksheet. `RECEIVER_IP` must be assigned to the intended interface. `COLLECTOR_SOURCE` is the address the receiver sees for SFTP. A private VPN relay may change it. Stage a new directory for each run.
+Set the five variables below (`WIRED_IF`, `RECEIVER_IP`, `RAW_SOURCE`, `STATUS_SOURCE` and `COLLECTOR_SOURCE`) from your own private notes of the network assignments. `RECEIVER_IP` must be assigned to the intended interface. `COLLECTOR_SOURCE` is the address the receiver sees for SFTP. A private VPN relay may change it. Stage a new directory for each run.
 
 ```sh
 ip -4 addr show dev "$WIRED_IF"
