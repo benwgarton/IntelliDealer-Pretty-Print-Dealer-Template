@@ -67,7 +67,8 @@ File and field names depend on how your dealership's Data Miner queries are set 
 
 What the reference dealership learned:
 
-- Bins and prices change slowly. A parts master refreshed on weekday mornings before the counter opens has been enough.
+- Prices change slowly. A parts master refreshed on weekday mornings before the counter opens has been enough for them.
+- Bins do not wait. Staff give a part its bin and print its label a minute later, and that label is held until the data catches up. [Known limits and open questions](limits.md) says what the reference dealership does about it.
 - One Data Miner sign-in runs one export at a time. Give each export its own slot so two never overlap.
 - Most held parts labels are parts printed without a bin. Train staff to select **Bin** before blaming the data.
 - Cost and dealer net never belong in the snapshot or on a label.

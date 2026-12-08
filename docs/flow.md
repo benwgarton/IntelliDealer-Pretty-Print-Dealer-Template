@@ -116,6 +116,8 @@ flowchart TD
 
 A page that reaches a store (heavy outline) goes to the Zebra approved for that store and label type, and is held if no printer is approved for it. Every hold (dashed outline) carries its reason to an operator.
 
+The hold for a bin that is not this part's bin at any store is often a bin given that same day, after the parts file was exported. [Known limits and open questions](limits.md) covers it.
+
 One more hold is not drawn: when the bin points to one store and a spool record names a different store, the page is held with both stores listed. The rules are in `central/routing.py`, and [Central lookup, routing and delivery](central.md) describes the evidence each one needs.
 
 ## One label, start to finish
