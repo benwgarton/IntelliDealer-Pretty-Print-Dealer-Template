@@ -32,7 +32,18 @@ def fields(row, site, data):
         url = urlsplit(result["url"])
         if url.scheme != "https" or url.hostname not in site["listing_hosts"] or url.username or url.password:
             raise ValueError("unit listing must be an approved dealer HTTPS URL")
-        if not result.get("amount") or unit.get("listing_verified") is not True:
+        attached_to = result.get("attachedTo")
+        if attached_to:
+            # A unit attached to a machine prints by its own stock number and names that machine.
+            # The package price stays on the machine's label, so this one carries none.
+            machine = data["machines"].get(attached_to, [])
+            listed = [a.get("stock") for m in machine for a in m["label"].get("attachments", [])]
+            if len(machine) != 1 or machine[0].get("branch") != unit.get("branch") or item not in listed:
+                raise ValueError("the attached unit and its machine do not agree in inventory")
+            if result.get("amount") or result.get("attachments"):
+                raise ValueError("an attached unit prints without a price or an attachment list")
+            result["attachments"] = []
+        if unit.get("listing_verified") is not True or not (attached_to or result.get("amount")):
             raise ValueError("confirm the exact listing and the website price basis")
     else:
         choices = [r for r in data["shelves"].get(item, []) if r["branch"] == branch]

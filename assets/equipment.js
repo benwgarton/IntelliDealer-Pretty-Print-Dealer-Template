@@ -3,6 +3,13 @@ function unitFields(input) {
   const unit = {make:value('make'), model:value('model'), stock:value('stock'), serial:value('serial'), division:value('division')};
   if (!unit.make || !unit.model || !unit.serial) throw Error('Enter the make, model, and full serial number.');
   if (!/^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(unit.stock)) throw Error('Enter the stock number exactly, including any leading zeros.');
+  // A unit attached to a machine prints by its own stock number and names that machine.
+  unit.attachedTo = value('attachedTo');
+  if (unit.attachedTo) {
+    if (!/^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(unit.attachedTo) || unit.attachedTo.toUpperCase() === unit.stock.toUpperCase())
+      throw Error('Enter the stock number of the machine this unit is attached to.');
+    if (input.attachments.length || value('amount')) throw Error('An attached unit prints without a price or an attachment list.');
+  }
   const seen = new Set([unit.stock.toUpperCase()]);
   unit.attachments = [];
   const amounts = [value('amount')];
@@ -65,10 +72,18 @@ async function render(unit) {
   fit(unit.make.toUpperCase(),18,17,330,28,16,650);
   fit(unit.model,16,51,338,54,20,800);
   ctx.fillRect(18,107,332,2);
-  fit('MSRP',18,124,150,18,18,650);
-  fit(unit.price,17,148,154,34,19,700);
-  fit('STOCK NUMBER',188,124,160,18,18,650);
-  fit(unit.stock,187,148,165,34,17,700);
+  if(unit.attachedTo){
+    // No price here: the package price is on the machine's label.
+    fit('STOCK NUMBER',18,124,160,18,18,650);
+    fit(unit.stock,17,148,160,34,17,700);
+    fit('ATTACHED TO',188,124,160,18,18,650);
+    fit(unit.attachedTo,187,148,165,34,17,700);
+  } else {
+    fit('MSRP',18,124,150,18,18,650);
+    fit(unit.price,17,148,154,34,19,700);
+    fit('STOCK NUMBER',188,124,160,18,18,650);
+    fit(unit.stock,187,148,165,34,17,700);
+  }
   fit('SERIAL NUMBER',18,198,330,18,18,650);
   fit(unit.serial,17,223,337,28,16,620);
   }
