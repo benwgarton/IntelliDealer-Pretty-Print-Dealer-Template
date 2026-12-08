@@ -28,13 +28,13 @@ flowchart LR
 <td><img src="docs/images/after-wholegoods.png" width="360" alt="New wholegoods label: make and model, package MSRP $13,250, machine stock 000DEMO, serial, attachment stock numbers, dealer name and a QR code to the unit's web page"></td></tr>
 </table>
 
-The employee prints the same way as before. The parts label gains the manufacturer, the store and bin, a cross-reference with its own price or the machine the part fits, and the month beside the price. The wholegoods label gains the package price with its listed attachments and a QR code to that unit's page on the dealer's website. Both carry the dealer's name or logo.
+The employee prints the same way as before. The parts label gains the manufacturer, the store and bin, a cross-reference with its own price or the machine the part fits, and the month beside the price. The wholegoods label gains the package price with its listed attachments and a QR code to that unit's page on the dealer's website. An attachment printed by its own stock number gets a label of its own that names the machine it is attached to and carries no price. Every label carries the dealer's name or logo.
 
 All four pictures use the fictional example data. The two on the right are the proofs the quick start below produces. The two on the left are redrawn from the print data CDK sends for its standard parts and wholegoods label forms, so their type is close to the printer's built-in font and not identical.
 
 ## Try a mixed job locally
 
-Requires Python 3.10 or newer. These examples use fictional inputs and produce two single-copy ZPL proofs. You can run routing tests without installing the browser.
+Requires Python 3.10 or newer. These examples use fictional inputs and produce three single-copy ZPL proofs. You can run routing tests without installing the browser.
 
 ```sh
 python3 -m unittest discover -s tests -v
@@ -47,9 +47,10 @@ python examples/make_capture.py > private/demo.prn
 python -m central.proof private/demo.prn --site examples/site.json --catalog examples/catalog.json
 python -m central.proof private/demo.prn --site examples/site.json --catalog examples/catalog.json --page 1 --out private/parts.zpl
 python -m central.proof private/demo.prn --site examples/site.json --catalog examples/catalog.json --page 2 --out private/package.zpl
+python -m central.proof private/demo.prn --site examples/site.json --catalog examples/catalog.json --page 4 --out private/attached.zpl
 ```
 
-Page 1 resolves to the North counter using part and bin and asks for two copies. Page 2 resolves to South Sales using the machine’s inventory branch. Its package MSRP is $13,250 including the listed attachment. Page 3 stays held because it has neither a bin nor matching requester evidence. A proof always contains one copy. Supervised delivery applies the original page quantity once. Proof output paths must be new.
+Page 1 resolves to the North counter using part and bin and asks for two copies. Page 2 resolves to South Sales using the machine’s inventory branch. Its package MSRP is $13,250 including the listed attachment. Page 3 stays held because it has neither a bin nor matching requester evidence. Page 4 is that machine's attachment, printed by its own stock number. It goes to South Sales with its machine, names the machine it is attached to and carries no price. A proof always contains one copy. Supervised delivery applies the original page quantity once. Proof output paths must be new.
 
 ## Commission a dealership
 

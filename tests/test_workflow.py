@@ -35,6 +35,20 @@ class Workflow(unittest.TestCase):
         self.assertEqual(fields(rows[0], self.site, self.data)["xrefPrice"], "30.00")
         self.assertEqual(fields(rows[1], self.site, self.data)["attachments"][0]["stock"], "ATT-DEMO")
 
+    def test_attached_unit_names_its_machine_and_carries_no_price(self):
+        row, = self.route(page(False, "ATT-DEMO", "ATT-SN", 1))
+        self.assertEqual(row["printer"], "SOUTH-SALES")
+        label = fields(row, self.site, self.data)
+        self.assertEqual((label["attachedTo"], label["attachments"], label.get("amount")), ("000DEMO", [], None))
+        # Held when the machine no longer lists it, or when the two sit at different stores.
+        self.data["machines"]["000DEMO"][0]["label"]["attachments"] = []
+        with self.assertRaises(ValueError):
+            fields(row, self.site, self.data)
+        self.data["machines"]["000DEMO"][0]["label"]["attachments"] = [{"stock": "ATT-DEMO", "amount": "1250.00"}]
+        self.data["machines"]["000DEMO"][0]["branch"] = "41"
+        with self.assertRaises(ValueError):
+            fields(row, self.site, self.data)
+
     def test_unqualified_forms_and_routes(self):
         self.assertIn("held", self.route(self.parts.replace(b"^PQ2", b"^PQ0"))[0])
         self.assertIn("held", self.route(self.unit.replace(b"DEMO-SN", b"WRONG"))[0])

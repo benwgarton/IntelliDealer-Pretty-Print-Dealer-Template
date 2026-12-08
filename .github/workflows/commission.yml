@@ -19,7 +19,7 @@ jobs:
           python -m playwright install --with-deps chromium
           mkdir proofs
           python examples/make_capture.py > proofs/demo.prn
-          for page in 1 2; do
+          for page in 1 2 4; do
             python -m central.proof proofs/demo.prn --site examples/site.json --catalog examples/catalog.json --page "$page" --out "proofs/$page.zpl"
           done
       - name: Prove Linux intake, SNMP, SFTP, and import receipts on loopback

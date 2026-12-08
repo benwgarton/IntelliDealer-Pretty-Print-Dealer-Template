@@ -1,4 +1,4 @@
-"""Write three fictional CDK pages to stdout for a local commissioning test."""
+"""Write four fictional CDK pages to stdout for a local commissioning test."""
 import sys
 
 def page(parts, item, detail, copies):
@@ -10,4 +10,5 @@ def page(parts, item, detail, copies):
 if __name__ == "__main__":
     sys.stdout.buffer.write(b"\f".join([page(True, "DEMO-1", "DEMO-A", 2),
                                        page(False, "000DEMO", "DEMO-SN", 1),
-                                       page(True, "DEMO-1", "", 1)]))
+                                       page(True, "DEMO-1", "", 1),
+                                       page(False, "ATT-DEMO", "ATT-SN", 1)]))
